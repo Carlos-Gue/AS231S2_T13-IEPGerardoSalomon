@@ -1,0 +1,116 @@
+@import url('./common.css');
+
+/* =====================================================
+   RESEÑAN.CSS — Estilos de la página "Quiénes Somos"
+   ===================================================== */
+
+/* ---------- Contenedor principal ---------- */
+#About_container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 40px;
+    text-align: justify;
+}
+
+/* ---------- Reseña histórica ---------- */
+.container-his {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.container_datos {
+    width: 100%;
+}
+
+.container_datos h1 {
+    font-size: 2rem;
+    color: #041562;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.container_datos p {
+    font-size: 1em;
+    line-height: 1.9;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.imagen_reseña {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    margin: 10px auto;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Equipo directivo ---------- */
+.container-dir {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.container-dir p {
+    font-size: 1em;
+    line-height: 1.8;
+    color: #333;
+    margin-top: 20px;
+}
+
+.container-dir ul {
+    margin-left: 24px;
+    margin-top: 16px;
+    line-height: 2;
+    color: #333;
+}
+
+.container-dir li {
+    margin-bottom: 6px;
+}
+
+/* ---------- Logros ---------- */
+.Logros_container {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.logros_subtitulo {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #041562;
+    margin-top: 30px;
+}
+
+.logros_lista {
+    margin-left: 24px;
+    margin-top: 16px;
+}
+
+.lista_ordenada_logros {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    line-height: 1.7;
+    color: #333;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1040px) {
+    #About_container {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .container_datos h1 {
+        font-size: 1.6rem;
+    }
+
+    .imagen_reseña {
+        max-width: 100%;
+    }
+}
