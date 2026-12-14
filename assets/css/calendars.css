@@ -1,7 +1,7 @@
 @import url('./common.css');
 
 /* =====================================================
-   CALENDARS.CSS — Estilos del Calendario Escolar
+   CALENDARS.CSS — Calendario Escolar
    ===================================================== */
 
 /* ---------- Contenedor principal ---------- */
@@ -12,7 +12,7 @@
     align-items: center;
     justify-content: center;
     padding: 40px 20px;
-    background-color: #f4f6fb;
+    background-color: var(--color-bg);
 }
 
 .cal-container {

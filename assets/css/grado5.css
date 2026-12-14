@@ -1,98 +1,138 @@
 @import url('./common.css');
 
 /* =====================================================
-   GRADO1.CSS — Estilos compartidos de páginas de Horario por Grado
-   (usado por grado1.html – grado5.html)
+   GRADO.CSS — Tablas de horario por grado (grado1–5)
    ===================================================== */
 
-/* ---------- Sección de horario ---------- */
+.horario-section {
+    background: var(--color-bg);
+    padding: 20px 0 70px;
+}
+
+/* ---------- Bloque de sección (un grado/sección) ---------- */
 .horario_article {
     max-width: 1000px;
-    margin: 50px auto 60px;
-    padding: 0 20px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
 }
 
+/* Título del horario (ej: "1° A") */
 .horario_titulo {
-    background: linear-gradient(135deg, #041562, #09a6d4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    margin-bottom: 16px;
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
     color: #fff;
-    text-align: center;
-    padding: 14px 30px;
-    border-radius: 50px;
-    font-size: 1.1em;
+    font-size: 0.95em;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin: 30px auto 30px;
-    max-width: 600px;
 }
 
-/* ---------- Tabla de horario ---------- */
+.horario_titulo::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 20px;
+    background: var(--color-secondary);
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* ---------- Tabla ---------- */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
 table {
     width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
     border-collapse: collapse;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    font-size: 0.9em;
+    font-size: 0.88em;
+    background: #fff;
 }
 
+/* Encabezado */
 table thead tr {
-    background: #041562;
-    color: #fff;
+    background: var(--color-primary);
 }
 
 table thead th {
-    padding: 14px 10px;
-    text-align: center;
+    padding: 14px 12px;
+    color: #fff;
     font-weight: 600;
-    letter-spacing: 1px;
-    font-size: 0.85em;
+    font-size: 0.82em;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
 }
 
+/* Primera columna del encabezado (Horario) */
+table thead th:first-child {
+    background: rgba(0,0,0,0.15);
+    width: 110px;
+}
+
+/* Cuerpo */
 table tbody tr {
-    background: #fff;
-    transition: background 0.2s;
+    transition: background 0.15s;
 }
 
 table tbody tr:nth-child(even) {
-    background: #f4f6fb;
+    background: var(--color-bg);
 }
 
-table tbody tr:hover {
-    background: #e8eeff;
+table tbody tr:hover:not(.receso-row) {
+    background: #e0eeff;
 }
 
 table tbody td {
-    padding: 12px 10px;
+    padding: 11px 12px;
     text-align: center;
-    color: #333;
-    border-bottom: 1px solid #eee;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.88em;
 }
 
-/* Primera columna (hora) */
+/* Columna hora */
 table tbody td:first-child {
     font-weight: 600;
-    color: #041562;
-    background: #f7f9ff;
+    color: var(--color-primary);
+    background: #f0f4ff;
     white-space: nowrap;
+    font-size: 0.82em;
+}
+
+/* Fila de recreo */
+.receso-row td {
+    background: linear-gradient(90deg, var(--color-primary), #09a6d4) !important;
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 0.8em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 12px !important;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-    table {
-        font-size: 0.75em;
+    .horario_article {
+        padding: 0 12px;
     }
 
     table thead th,
     table tbody td {
         padding: 8px 6px;
+        font-size: 0.75em;
     }
 
     .horario_titulo {
-        font-size: 0.95em;
-        padding: 10px 20px;
+        font-size: 0.85em;
     }
 }

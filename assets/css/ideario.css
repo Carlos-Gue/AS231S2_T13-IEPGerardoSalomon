@@ -1,68 +1,102 @@
 @import url('./common.css');
 
 /* =====================================================
-   IDEARIO.CSS — Estilos de la página Ideario Institucional
+   IDEARIO.CSS — Ideario Institucional
    ===================================================== */
 
-/* ---------- Contenedor principal ---------- */
+.ideario-section {
+    background: var(--color-bg);
+    padding: 20px 0 70px;
+}
+
 .Ideario_container {
-    max-width: 900px;
-    margin: 60px auto;
+    max-width: 860px;
+    margin: 0 auto;
     padding: 0 40px;
-    text-align: justify;
 }
 
-/* ---------- Título ---------- */
 .ideario_titulo {
-    font-size: 2rem;
-    color: #041562;
-    font-weight: 700;
-    margin-bottom: 10px;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    display: none; /* reemplazado por .section-header en el HTML */
 }
 
-.ideario_titulo::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 4px;
-    background: #09a6d4;
-    border-radius: 2px;
-    margin: 10px auto 0;
-}
-
-/* ---------- Texto ---------- */
+/* Texto introductorio */
 .ideario_texto {
-    margin-top: 30px;
     font-size: 1em;
     line-height: 1.9;
-    color: #444;
-}
-
-/* ---------- Subtítulo ---------- */
-.ideario_subtitulo {
+    color: var(--color-text-soft);
+    text-align: justify;
+    background: #fff;
+    border-left: 4px solid var(--color-secondary);
+    padding: 24px 28px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     margin-top: 30px;
-    font-size: 1.1em;
-    font-weight: 600;
-    color: #041562;
+    box-shadow: var(--shadow-sm);
 }
 
-/* ---------- Lista ---------- */
+/* Subtítulo */
+.ideario_subtitulo {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 36px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ideario_subtitulo::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 20px;
+    background: var(--color-secondary);
+    border-radius: 3px;
+}
+
+/* Lista de puntos */
 .lista_ideario {
-    margin-left: 24px;
-    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 0;
 }
 
 .lista_ordenada_ideario {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px 16px 46px;
+    color: var(--color-text);
     line-height: 1.8;
-    color: #444;
+    font-size: 0.93em;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    counter-increment: ideario-counter;
 }
 
-/* ---------- Responsive ---------- */
+.lista_ideario {
+    counter-reset: ideario-counter;
+}
+
+.lista_ordenada_ideario::before {
+    content: counter(ideario-counter);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    background: var(--color-secondary);
+    color: #fff;
+    font-size: 0.75em;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
 @media (max-width: 1040px) {
     .Ideario_container {
         padding: 0 20px;
